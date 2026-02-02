@@ -19,6 +19,43 @@
     }
     $def = get_post_data($post->ID, array());
     $def = $def['3dfb']['post'];
+    $outline = isset($meta[META_PREFIX.'outline'][0])? $meta[META_PREFIX.'outline'][0]: [];
+    $outline = maybe_unserialize($outline);
+    if(!is_array($outline)) {
+      $outline = [];
+    }
+    $data = isset($meta[META_PREFIX.'data'][0])? $meta[META_PREFIX.'data'][0]: serialize($def['data']);
+    $data = maybe_unserialize($data);
+    if(!is_array($data)) {
+      $data = $def['data'];
+    }
+    if(!is_array($data)) {
+      $data = [];
+    }
+    $thumbnail = isset($meta[META_PREFIX.'thumbnail'][0])? $meta[META_PREFIX.'thumbnail'][0]: serialize($def['thumbnail']);
+    $thumbnail = maybe_unserialize($thumbnail);
+    if(!is_array($thumbnail)) {
+      $thumbnail = $def['thumbnail'];
+    }
+    if(!is_array($thumbnail)) {
+      $thumbnail = [];
+    }
+    $props = isset($meta[META_PREFIX.'props'][0])? $meta[META_PREFIX.'props'][0]: serialize($def['props']);
+    $props = maybe_unserialize($props);
+    if(!is_array($props)) {
+      $props = $def['props'];
+    }
+    if(!is_array($props)) {
+      $props = [];
+    }
+    $controlProps = isset($meta[META_PREFIX.'controlProps'][0])? $meta[META_PREFIX.'controlProps'][0]: serialize($def['controlProps']);
+    $controlProps = maybe_unserialize($controlProps);
+    if(!is_array($controlProps)) {
+      $controlProps = $def['controlProps'];
+    }
+    if(!is_array($controlProps)) {
+      $controlProps = [];
+    }
     return apply_filters('fb3d_post', [
       'ID'=> $post->ID,
       'title'=> $post->post_title,
@@ -26,11 +63,11 @@
       'ready_function'=> isset($meta[META_PREFIX.'ready_function'][0])? $meta[META_PREFIX.'ready_function'][0]: '',
       'book_style'=> isset($meta[META_PREFIX.'book_style'][0])? $meta[META_PREFIX.'book_style'][0]: 'volume',
       'book_template'=> isset($meta[META_PREFIX.'book_template'][0])? $meta[META_PREFIX.'book_template'][0]: 'none',
-      'outline'=> isset($meta[META_PREFIX.'outline'][0])? unserialize($meta[META_PREFIX.'outline'][0]): [],
-      'data'=> unserialize(isset($meta[META_PREFIX.'data'][0])? $meta[META_PREFIX.'data'][0]: serialize($def['data'])),
-      'thumbnail'=> unserialize(isset($meta[META_PREFIX.'thumbnail'][0])? $meta[META_PREFIX.'thumbnail'][0]: serialize($def['thumbnail'])),
-      'props'=> unserialize(isset($meta[META_PREFIX.'props'][0])? $meta[META_PREFIX.'props'][0]: serialize($def['props'])),
-      'controlProps'=> unserialize(isset($meta[META_PREFIX.'controlProps'][0])? $meta[META_PREFIX.'controlProps'][0]: serialize($def['controlProps'])),
+      'outline'=> $outline,
+      'data'=> $data,
+      'thumbnail'=> $thumbnail,
+      'props'=> $props,
+      'controlProps'=> $controlProps,
       'autoThumbnail'=> get_auto_thumbnail_url($post->ID),
       'post_name'=> $post->post_name,
       'post_type'=> $post->post_type
@@ -226,7 +263,10 @@
 
   function get_unserialized_option($name, $def) {
     $op = get_option($name);
-    $op = gettype($op)==='string'? unserialize($op): $op;
+    $op = maybe_unserialize($op);
+    if(!is_array($op)) {
+      $op = [];
+    }
     return $op? $op: $def;
   }
 

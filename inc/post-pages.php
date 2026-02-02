@@ -75,8 +75,14 @@
     foreach($fields as $name) {
       $d = $desc[$name];
       if($d['type']=='%a') {
-        $un = unserialize($records[$name]);
-        $unserialized[$name] = stripslashesAray($un===false? $d['val']: $un);
+        $un = maybe_unserialize($records[$name]);
+        if(!is_array($un)) {
+          $un = $d['val'];
+        }
+        if(!is_array($un)) {
+          $un = [];
+        }
+        $unserialized[$name] = stripslashesAray($un);
       }
       else {
         $unserialized[$name] = $records[$name];
