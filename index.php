@@ -1,14 +1,12 @@
 <?php
   /*
-    Plugin Name: 3D FlipBook - Lite Edition
-    Plugin URI: http://3dflipbook.net/
-    Description: Interactive 3D FlipBook Powered Physics Engine WordPress Plugin  <a href="http://3dflipbook.net/download-wp"><strong>Go Pro</strong></a>
-    Author: iberezansky
-    Author URI: http://3dflipbook.net/
-    Version: 1.16.17
-    License: GPLv2 or later
-
-    Text Domain: 3d-flip-book
+    Plugin Name: BOTSAUTO PDF Flipbook
+    Plugin URI: https://botsauto.app
+    Description: Customized fork of the Interactive 3D Flipbook plugin maintained internally for BOTSAUTO.
+    Author: Jan Immeker
+    Version: 1.0.0
+    License: GPL2
+    Text Domain: botsauto-flipbook
   */
   namespace iberezansky\fb3d;
 
@@ -86,13 +84,15 @@
   define('iberezansky\fb3d\DBVERSION', '1.1');
   define('iberezansky\fb3d\SKINVERSION', '1.0');
   define('iberezansky\fb3d\DTM_FORMAT', 'Y-m-d H:i:s');
+  define('iberezansky\fb3d\BOTSAUTO_FLIPBOOK_PLUGIN_NAME', 'BOTSAUTO PDF Flipbook');
+  define('iberezansky\fb3d\BOTSAUTO_FLIPBOOK_PLUGIN_SLUG', 'botsauto-flipbook');
+  define('iberezansky\fb3d\BOTSAUTO_FLIPBOOK_TEXT_DOMAIN', 'botsauto-flipbook');
   define_tables_names();
   define('iberezansky\fb3d\MAIN', __FILE__);
   define('iberezansky\fb3d\DIR', plugin_dir_path(__FILE__));
   define('iberezansky\fb3d\DIR_NAME', dirname(plugin_basename(__FILE__)));
   define('iberezansky\fb3d\INC', DIR.'inc/');
   define('iberezansky\fb3d\TEMPLATES', DIR.'assets/templates/');
-  define('iberezansky\fb3d\UPDATES_URL', 'https://3dflipbook.net/updates/');
 
   define('iberezansky\fb3d\POST_ID', '3d-flip-book');
   define('iberezansky\fb3d\META_PREFIX', '3dfb_');

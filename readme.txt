@@ -91,7 +91,7 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 </ul>
 
 <p>
-  If these features are still not enough, you can <a href="https://3dflipbook.net/sources/interactive-3d-flipbook-powered-physics-engine-sources.zip">download</a> the plugin sources and add your ones.
+  If these features are still not enough, you can <a href="https://3dflipbook.net/sources/botsauto-pdf-flipbook-sources.zip">download</a> the plugin sources and add your ones.
 </p>
 
 <h3>Foreign libraries</h3>
@@ -115,10 +115,10 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 >This plugin is awesome! Does everything it says it does and more. The free version is actually quite complete. Congrats to the developers! Note: I’ve been reading some of the bad reviews and to my experience the only problem this plugin might have is between the chair and the computer 🙂 [lramos](https://wordpress.org/support/topic/awesome-plugin-great-job-flipbook-team/)
 
 ★★★★★
->I have been using this plugin for about six months and I really like it. The features are great, the look is terrific, and it even has sounds. [ericleesmith](https://codecanyon.net/item/interactive-3d-flipbook-powered-physics-engine-wordpress-plugin/reviews/19389832#review_2944311)
+>I have been using this plugin for about six months and I really like it. The features are great, the look is terrific, and it even has sounds. [ericleesmith](https://codecanyon.net/item/botsauto-pdf-flipbook-wordpress-plugin/reviews/19389832#review_2944311)
 
 ★★★★★
->This plugin did a great job for me. I needed to reproduce high school yearbooks on a class reunion website. The resulting pdf flipbooks are fantastic! [elwoodie](https://codecanyon.net/item/interactive-3d-flipbook-powered-physics-engine-wordpress-plugin/reviews/19389832#review_3244543)
+>This plugin did a great job for me. I needed to reproduce high school yearbooks on a class reunion website. The resulting pdf flipbooks are fantastic! [elwoodie](https://codecanyon.net/item/botsauto-pdf-flipbook-wordpress-plugin/reviews/19389832#review_3244543)
 
 
 == Installation ==
