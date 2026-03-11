@@ -3,7 +3,11 @@
 
   function __($str, $domain) {
     global $fb3d;
-    return isset($fb3d['load-keys'])&&$fb3d['load-keys']? $str: call_user_func('\__', $str, $domain);
+    return isset($fb3d['load-keys'])&&$fb3d['load-keys']? $str: call_user_func('\__', $str, BOTSAUTO_FLIPBOOK_TEXT_DOMAIN);
+  }
+
+  function _e($str, $domain) {
+    call_user_func('\_e', $str, BOTSAUTO_FLIPBOOK_TEXT_DOMAIN);
   }
 
   function load_textdomain() {
@@ -11,7 +15,7 @@
     $fb3d['load-keys'] = true;
     $keys = load_dictionary();
     $fb3d['load-keys'] = false;
-    load_plugin_textdomain(POST_ID, false, DIR_NAME.'/languages');
+    load_plugin_textdomain(BOTSAUTO_FLIPBOOK_TEXT_DOMAIN, false, DIR_NAME.'/languages');
     $values = load_dictionary();
     $l = count($keys);
     $fb3d['dictionary'] = array();
